@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HOUSE OF FASHION TZ — Haute Couture & Luxury Ready-to-Wear | Dar es Salaam</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+          },
+          colors: {
+            gold: {
+              100: '#FFF6D1',
+              200: '#FBE8A6',
+              300: '#F5D061',
+              400: '#E5BE3B',
+              500: '#D4AF37',
+              600: '#B88D1E',
+              700: '#8F6B10',
+            },
+            obsidian: {
+              950: '#050507',
+              900: '#0A0A0F',
+              850: '#111118',
+              800: '#181822',
+              700: '#232331',
+            },
+            ivory: {
+              50: '#FDFBF7',
+              100: '#FAF5EC',
+              200: '#F2E8D5',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =====================================================================
+       HOUSE OF FASHION TZ — SIGNATURE GOLD & OBSIDIAN / IVORY
+       Heavy Addictive Motion System + Zero-Lag CSS Transitions
+       ===================================================================== */
+    :root {
+      --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --gold: #D4AF37;
+      --gold-bright: #F5D061;
+      --bg: #FAF5EC;
+      --surface: rgba(255, 255, 255, 0.88);
+      --ink: #121218;
+      --muted: #4A4438;
+      --border: rgba(184, 141, 30, 0.28);
+    }
+
+    html.dark {
+      --bg: #07070B;
+      --surface: rgba(18, 18, 26, 0.86);
+      --ink: #FBF8F1;
+      --muted: #CBC4B5;
+      --border: rgba(212, 175, 55, 0.30);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+      transition: background-color 0.5s var(--ease-luxe), color 0.5s var(--ease-luxe);
+    }
+
+    /* Gold Scroll Progress Ribbon */
+    #scroll-bar {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3.5px;
+      width: 0%;
+      z-index: 9900;
+      background: linear-gradient(90deg, #8F6B10, #D4AF37, #FFF6D1, #F5D061, #D4AF37);
+      background-size: 200% 100%;
+      animation: goldFlow 3s linear infinite;
+      box-shadow: 0 0 14px rgba(212, 175, 55, 0.85);
+    }
+    @keyframes goldFlow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    /* Ambient Luxe Mesh */
+    .dark .luxe-mesh {
+      background:
+        radial-gradient(circle at 12% 18%, rgba(212, 175, 55, 0.20) 0%, transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(245, 208, 97, 0.14) 0%, transparent 38%),
+        radial-gradient(circle at 50% 90%, rgba(184, 141, 30, 0.16) 0%, transparent 48%),
+        linear-gradient(160deg, #050507 0%, #101018 55%, #07070B 100%);
+    }
+    html:not(.dark) .luxe-mesh {
+      background:
+        radial-gradient(circle at 15% 18%, rgba(212, 175, 55, 0.18) 0%, transparent 44%),
+        radial-gradient(circle at 85% 16%, rgba(245, 208, 97, 0.22) 0%, transparent 42%),
+        linear-gradient(160deg, #FDFBF7 0%, #F4EBD7 55%, #FAF5EC 100%);
+    }
+
+    /* Auto Dark/Light Glass Panels */
+    .glass-panel {
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      transition: background-color 0.45s var(--ease-luxe), border-color 0.35s var(--ease-luxe), transform 0.38s var(--ease-pop), box-shadow 0.38s var(--ease-luxe);
+    }
+    .glass-panel-hover:hover {
+      transform: translateY(-7px) scale(1.015);
+      border-color: rgba(245, 208, 97, 0.72);
+      box-shadow: 0 22px 48px -14px rgba(212, 175, 55, 0.32);
+    }
+
+    /* Signature Gold Text Shimmer */
+    .gold-shimmer-text {
+      background: linear-gradient(110deg, #B88D1E 0%, #F5D061 28%, #FFF6D1 50%, #D4AF37 72%, #8F6B10 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: textShine 4.2s linear infinite;
+    }
+    @keyframes textShine {
+      to { background-position: 220% center; }
+    }
+
+    /* ---------- 1. TWIRLING WOMAN PRELOADER ---------- */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.65s var(--ease-luxe), visibility 0.65s var(--ease-luxe);
+    }
+    #preloader.done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .curtain-half {
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 50.5%;
+      background: radial-gradient(circle at center, #1A160B 0%, #07070A 72%);
+      transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1);
+      z-index: 1;
+    }
+    .curtain-left { left: 0; border-right: 1px solid rgba(212, 175, 55, 0.35); }
+    .curtain-right { right: 0; border-left: 1px solid rgba(212, 175, 55, 0.35); }
+    #preloader.open .curtain-left { transform: translateX(-100%); }
+    #preloader.open .curtain-right { transform: translateX(100%); }
+
+    .preloader-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      transition: opacity 0.4s ease, transform 0.5s var(--ease-luxe);
+    }
+    #preloader.open .preloader-content {
+      opacity: 0;
+      transform: scale(0.92) translateY(-18px);
+    }
+
+    /* Twirling Woman Animation */
+    .twirl-body {
+      transform-origin: 50% 62%;
+      animation: ladyTwirl 2.4s ease-in-out infinite;
+    }
+    @keyframes ladyTwirl {
+      0%   { transform: scaleX(1) translateY(0px) rotate(-2deg); }
+      25%  { transform: scaleX(0.32) translateY(-7px) rotate(0deg); }
+      50%  { transform: scaleX(-1) translateY(0px) rotate(2deg); }
+      75%  { transform: scaleX(0.32) translateY(-7px) rotate(0deg); }
+      100% { transform: scaleX(1) translateY(0px) rotate(-2deg); }
+    }
+    .skirt-flare {
+      transform-origin: 60px 58px;
+      animation: skirtSpin 2.4s ease-in-out infinite;
+    }
+    @keyframes skirtSpin {
+      0%, 100% { transform: scaleX(1) skewX(0deg); }
+      25% { transform: scaleX(1.32) skewX(-6deg); }
+      50% { transform: scaleX(1.05) skewX(0deg); }
+      75% { transform: scaleX(1.32) skewX(6deg); }
+    }
+    .orbit-ring {
+      animation: ringSpin 6s linear infinite;
+      transform-origin: center;
+    }
+    .orbit-ring-rev {
+      animation: ringSpin 9s linear infinite reverse;
+      transform-origin: center;
+    }
+    @keyframes ringSpin { to { transform: rotate(360deg); } }
+
+    /* ---------- 2. ADDICTIVE CLICK RIPPLE & MAGNETIC BUTTONS ---------- */
+    .btn-luxe {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.26s var(--ease-pop), box-shadow 0.3s var(--ease-luxe), filter 0.25s ease;
+    }
+    .btn-luxe:hover {
+      transform: translateY(-3px) scale(1.035);
+      filter: brightness(1.06);
+    }
+    .btn-luxe:active {
+      transform: translateY(1px) scale(0.95);
+    }
+    .btn-luxe::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 25%, rgba(255, 246, 209, 0.42) 50%, transparent 75%);
+      transform: translateX(-130%);
+      transition: transform 0.68s var(--ease-luxe);
+      pointer-events: none;
+    }
+    .btn-luxe:hover::before { transform: translateX(130%); }
+
+    /* Click Ripple Element */
+    .ripple-dot {
+      position: fixed;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 9990;
+      transform: translate(-50%, -50%) scale(0);
+      background: radial-gradient(circle, rgba(255, 246, 209, 0.85) 0%, rgba(212, 175, 55, 0.55) 45%, transparent 72%);
+      animation: rippleBurst 0.65s var(--ease-luxe) forwards;
+    }
+    @keyframes rippleBurst {
+      to { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+    }
+
+    /* Authentic Social Buttons with Custom Pulse Animations */
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+      color: #FFFFFF;
+      box-shadow: 0 10px 26px -6px rgba(37, 211, 102, 0.55);
+    }
+    .btn-whatsapp:hover { box-shadow: 0 14px 32px -4px rgba(37, 211, 102, 0.78); }
+
+    .btn-instagram {
+      background: linear-gradient(135deg, #F58529 0%, #DD2A7B 48%, #8134AF 82%, #515BD4 100%);
+      color: #FFFFFF;
+      box-shadow: 0 10px 26px -6px rgba(221, 42, 123, 0.55);
+    }
+    .btn-instagram:hover { box-shadow: 0 14px 32px -4px rgba(221, 42, 123, 0.78); }
+
+    .btn-tiktok {
+      background: #08080B;
+      color: #FFFFFF;
+      border: 1px solid rgba(37, 244, 238, 0.45);
+      box-shadow: -3px 0 14px rgba(37, 244, 238, 0.45), 3px 0 14px rgba(254, 44, 85, 0.45);
+    }
+    .btn-tiktok:hover {
+      box-shadow: -5px 0 22px rgba(37, 244, 238, 0.72), 5px 0 22px rgba(254, 44, 85, 0.72);
+    }
+
+    .btn-x {
+      background: #0E1014;
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 10px 26px -6px rgba(255, 255, 255, 0.18);
+    }
+    .btn-x:hover {
+      border-color: #D4AF37;
+      box-shadow: 0 14px 32px -4px rgba(212, 175, 55, 0.45);
+    }
+
+    /* ---------- 3. GOLDEN CURTAIN PAGE TRANSITION ---------- */
+    #page-transition {
+      position: fixed;
+      inset: 0;
+      z-index: 9500;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .pt-sheet {
+      position: absolute;
+      inset: 0;
+      transform: translateY(100%);
+      transition: transform 0.44s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+    .pt-gold { background: linear-gradient(135deg, #8F6B10, #D4AF37, #F5D061); }
+    .pt-dark { background: #07070B; transition-delay: 0.05s; }
+    #page-transition.active .pt-sheet { transform: translateY(0%); }
+    #page-transition.exit .pt-sheet { transform: translateY(-100%); }
+
+    .page-view { display: none; opacity: 0; }
+    .page-view.active-view {
+      display: block;
+      animation: viewReveal 0.6s var(--ease-luxe) forwards;
+    }
+    @keyframes viewReveal {
+      from { opacity: 0; transform: translateY(20px) scale(0.99); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ---------- 4. LONG-SECTION SCROLL REVEALS & PARALLAX ---------- */
+    .reveal-up { opacity: 0; transform: translateY(34px); transition: opacity 0.8s var(--ease-luxe), transform 0.8s var(--ease-luxe); }
+    .reveal-left { opacity: 0; transform: translateX(-36px); transition: opacity 0.8s var(--ease-luxe), transform 0.8s var(--ease-luxe); }
+    .reveal-right { opacity: 0; transform: translateX(36px); transition: opacity 0.8s var(--ease-luxe), transform 0.8s var(--ease-luxe); }
+    .reveal-zoom { opacity: 0; transform: scale(0.9); transition: opacity 0.78s var(--ease-pop), transform 0.78s var(--ease-pop); }
+    .in-view { opacity: 1 !important; transform: translate(0,0) scale(1) !important; }
+
+    /* Drawer stagger */
+    #drawer-menu .d-item {
+      opacity: 0;
+      transform: translateX(30px);
+      transition: opacity 0.35s var(--ease-luxe), transform 0.4s var(--ease-pop), background-color 0.25s ease, border-color 0.25s ease;
+    }
+    #drawer-menu.open .d-item { opacity: 1; transform: translateX(0); }
+
+    /* Marquee Ribbon */
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeSlide 26s linear infinite;
+    }
+    .marquee-track:hover { animation-play-state: paused; }
+    @keyframes marqueeSlide {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* Floating cards */
+    @keyframes floatLuxe {
+      0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
+      50% { transform: translateY(-10px) rotate(var(--rot, 0deg)); }
+    }
+    .float-1 { --rot: 0deg; animation: floatLuxe 5.5s ease-in-out infinite; }
+    .float-2 { --rot: -5deg; animation: floatLuxe 6.4s 0.4s ease-in-out infinite; }
+    .float-3 { --rot: 5deg; animation: floatLuxe 6.1s 0.8s ease-in-out infinite; }
+
+    /* Product Cards */
+    .product-card {
+      transition: transform 0.4s var(--ease-pop), box-shadow 0.4s var(--ease-luxe), border-color 0.35s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-8px) scale(1.015);
+      border-color: rgba(245, 208, 97, 0.85);
+      box-shadow: 0 22px 45px -12px rgba(212, 175, 55, 0.34);
+    }
+    .product-card img { transition: transform 0.72s var(--ease-luxe); }
+    .product-card:hover img { transform: scale(1.09); }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-obsidian-950">
+
+  <!-- Top Gold Scroll Progress Bar -->
+  <div id="scroll-bar"></div>
+
+  <!-- =====================================================================
+       1. TWIRLING WOMAN PRELOADER ("HOUSE OF FASHION")
+       ===================================================================== -->
+  <div id="preloader" aria-label="Loading House of Fashion TZ">
+    <div class="curtain-half curtain-left"></div>
+    <div class="curtain-half curtain-right"></div>
+
+    <div class="preloader-content px-6">
+      <div class="relative w-56 h-56 mx-auto flex items-center justify-center mb-3">
+        <!-- Spinning Gold Halo Rings -->
+        <svg class="orbit-ring absolute inset-0 w-full h-full opacity-75" viewBox="0 0 200 200" fill="none">
+          <circle cx="100" cy="100" r="88" stroke="url(#goldRing)" stroke-width="1.5" stroke-dasharray="14 10"/>
+          <circle cx="100" cy="12" r="3.5" fill="#FFF6D1"/>
+          <circle cx="188" cy="100" r="2.8" fill="#F5D061"/>
+          <defs>
+            <linearGradient id="goldRing" x1="0" y1="0" x2="200" y2="200">
+              <stop stop-color="#FFF6D1"/>
+              <stop offset="0.5" stop-color="#D4AF37"/>
+              <stop offset="1" stop-color="#8F6B10"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <svg class="orbit-ring-rev absolute inset-4 w-48 h-48 opacity-45" viewBox="0 0 200 200" fill="none">
+          <circle cx="100" cy="100" r="82" stroke="#D4AF37" stroke-width="1" stroke-dasharray="4 10"/>
+        </svg>
+
+        <!-- Twirling Well-Dressed Woman Silhouette in Gold Gown -->
+        <svg class="relative z-10 w-36 h-40 drop-shadow-[0_0_25px_rgba(212,175,55,0.65)]" viewBox="0 0 120 140" fill="none">
+          <g class="twirl-body">
+            <!-- Stylish Sunhat / Crown -->
+            <ellipse cx="60" cy="16" rx="16" ry="3.5" fill="#F5D061"/>
+            <path d="M51 15C51 9 69 9 69 15Z" fill="#D4AF37"/>
+            <!-- Head -->
+            <circle cx="60" cy="23" r="6.5" fill="#FFF6D1"/>
+            <!-- Neck & Shoulders -->
+            <path d="M57 29L63 29L66 36L54 36Z" fill="#FFF6D1"/>
+            <!-- Graceful Raised Arms -->
+            <path d="M54 37C42 34 34 26 30 18" stroke="#FFF6D1" stroke-width="3" stroke-linecap="round"/>
+            <path d="M66 37C78 34 86 24 91 16" stroke="#FFF6D1" stroke-width="3" stroke-linecap="round"/>
+            <!-- Fitted Gold Bodice -->
+            <path d="M51 36L69 36L64 58L56 58Z" fill="url(#gownGold)" stroke="#FFF6D1" stroke-width="0.9"/>
+            <!-- Waist Ribbon -->
+            <rect x="54" y="55" width="12" height="4" rx="2" fill="#FFF6D1"/>
+            <!-- Twirling Flowing Skirt -->
+            <g class="skirt-flare">
+              <path d="M56 58C44 76 26 98 16 112C34 120 48 117 60 121C72 117 86 120 104 112C94 98 76 76 64 58Z"
+                    fill="url(#gownGold)" stroke="#FFF6D1" stroke-width="1.3"/>
+              <!-- Dress Pleat Shimmer Lines -->
+              <path d="M58 60L42 115M60 60L60 120M62 60L78 115" stroke="rgba(255,246,209,0.55)" stroke-width="1.2" stroke-linecap="round"/>
+            </g>
+            <!-- Heels -->
+            <path d="M54 121L52 132M66 121L68 132" stroke="#F5D061" stroke-width="2.5" stroke-linecap="round"/>
+          </g>
+          <defs>
+            <linearGradient id="gownGold" x1="20" y1="36" x2="100" y2="120" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#FFF6D1"/>
+              <stop offset="0.35" stop-color="#F5D061"/>
+              <stop offset="0.7" stop-color="#D4AF37"/>
+              <stop offset="1" stop-color="#8F6B10"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <h1 class="font-display text-3xl sm:text-4xl font-bold tracking-[0.22em] gold-shimmer-text uppercase">House of Fashion</h1>
+      <p class="text-[11px] font-semibold tracking-[0.42em] text-gold-200 uppercase mt-1 mb-5">Tanzania • Haute Couture & Style</p>
+
+      <div class="w-60 h-1.5 mx-auto bg-white/10 rounded-full overflow-hidden border border-gold-500/30">
+        <div id="loader-bar" class="h-full w-0 bg-gradient-to-r from-gold-700 via-gold-400 to-gold-100 transition-all duration-150"></div>
+      </div>
+      <p id="loader-pct" class="mt-2.5 font-mono text-xs tracking-widest text-gold-300">0%</p>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       2. GOLDEN CURTAIN PAGE TRANSITION
+       ===================================================================== -->
+  <div id="page-transition" aria-hidden="true">
+    <div class="pt-sheet pt-gold"></div>
+    <div class="pt-sheet pt-dark flex items-center justify-center">
+      <div class="text-center">
+        <p id="pt-title" class="font-display text-4xl sm:text-5xl font-bold tracking-[0.22em] gold-shimmer-text uppercase"></p>
+        <p class="text-[11px] tracking-[0.4em] text-gold-200/80 uppercase mt-2">House of Fashion TZ</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       3. STICKY LUXE NAVBAR
+       ===================================================================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 px-3 sm:px-6 pt-3">
+    <nav class="max-w-7xl mx-auto glass-panel rounded-2xl px-4 sm:px-6 py-2.5 flex items-center justify-between shadow-2xl">
+      <!-- Editable Brand Logo (swap SVG with <img> in BRAND_CONFIG) -->
+      <button type="button" onclick="navigateTo('home')" class="btn-luxe flex items-center gap-3 text-left rounded-xl pr-2">
+        <div id="brand-logo-slot" class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold-300 via-gold-500 to-gold-700 p-[1.5px] shadow-[0_0_20px_rgba(212,175,55,0.45)] shrink-0">
+          <div class="w-full h-full rounded-[10px] bg-obsidian-950 flex items-center justify-center">
+            <svg class="w-6 h-6 text-gold-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L14.8 7.6L21 8.5L16.5 12.9L17.6 19.1L12 16.2L6.4 19.1L7.5 12.9L3 8.5L9.2 7.6L12 2Z" fill="rgba(212,175,55,0.22)"/>
+            </svg>
+          </div>
+        </div>
+        <div class="leading-tight">
+          <span id="brand-name-display" class="font-display font-bold text-lg sm:text-xl tracking-[0.14em] gold-shimmer-text block">HOUSE OF FASHION</span>
+          <span class="text-[9.5px] font-bold tracking-[0.34em] uppercase text-gold-600 dark:text-gold-300 block">Tanzania • Luxury</span>
+        </div>
+      </button>
+
+      <!-- Desktop Links -->
+      <div class="hidden lg:flex items-center gap-5 text-xs font-bold uppercase tracking-[0.15em]">
+        <button type="button" onclick="navigateTo('home')" data-nav="home" data-i18n="nav_home" class="nav-btn hover:text-gold-500 transition-colors">Home</button>
+        <button type="button" onclick="navigateTo('gallery')" data-nav="gallery" data-i18n="nav_gallery" class="nav-btn hover:text-gold-500 transition-colors">Gallery</button>
+        <button type="button" onclick="navigateTo('about')" data-nav="about" data-i18n="nav_about" class="nav-btn hover:text-gold-500 transition-colors">About</button>
+        <button type="button" onclick="navigateTo('testimonials')" data-nav="testimonials" data-i18n="nav_testimonials" class="nav-btn hover:text-gold-500 transition-colors">Testimonials</button>
+        <button type="button" onclick="navigateTo('order')" data-nav="order" data-i18n="nav_order" class="nav-btn hover:text-gold-500 transition-colors">Order</button>
+        <button type="button" onclick="navigateTo('contact')" data-nav="contact" data-i18n="nav_contact" class="nav-btn hover:text-gold-500 transition-colors">Contact</button>
+      </div>
+
+      <!-- Controls: EN/SW + Dark/Light + Bag + Hamburger -->
+      <div class="flex items-center gap-2">
+        <button id="lang-btn" type="button" class="btn-luxe px-2.5 py-1.5 rounded-xl text-xs font-extrabold border border-gold-500/45 bg-gold-500/15 text-gold-700 dark:text-gold-200 hover:bg-gold-500 hover:text-obsidian-950">EN</button>
+
+        <button id="theme-btn" type="button" aria-label="Toggle dark or light mode" class="btn-luxe p-2 rounded-xl border border-gold-500/35 bg-gold-500/10 text-gold-700 dark:text-gold-300">
+          <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+
+        <button id="bag-open-btn" type="button" class="btn-luxe flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gradient-to-r from-gold-600 via-gold-500 to-gold-400 text-obsidian-950 text-xs font-extrabold shadow-[0_6px_20px_-4px_rgba(212,175,55,0.65)]">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span id="bag-count" class="min-w-[18px] h-[18px] px-1 rounded-full bg-obsidian-950 text-gold-300 text-[10px] flex items-center justify-center">0</span>
+        </button>
+
+        <button id="hamburger-btn" type="button" aria-label="Open menu" class="btn-luxe p-2 rounded-xl border border-gold-500/45 bg-obsidian-900 dark:bg-gold-500/20 text-gold-300">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h12"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- =====================================================================
+       4. FULL LUXE HAMBURGER DRAWER (Staggered Entrance)
+       ===================================================================== -->
+  <div id="drawer-overlay" class="fixed inset-0 z-[90] hidden bg-black/75 backdrop-blur-sm"></div>
+  <aside id="drawer-menu" class="fixed top-0 right-0 bottom-0 z-[95] w-80 max-w-[88vw] bg-ivory-50 dark:bg-obsidian-950 border-l border-gold-500/40 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-gold-500/25 flex items-center justify-between">
+      <div>
+        <p class="font-display font-bold text-xl tracking-[0.16em] gold-shimmer-text">HOUSE OF FASHION</p>
+        <p class="text-[10px] font-bold tracking-[0.3em] uppercase text-gold-600 dark:text-gold-300" data-i18n="drawer_tag">Tanzania Boutique Menu</p>
+      </div>
+      <button id="drawer-close-btn" type="button" class="btn-luxe w-9 h-9 rounded-xl border border-gold-500/40 text-gold-600 dark:text-gold-300 font-bold">✕</button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-5 space-y-2.5">
+      <button type="button" onclick="navigateTo('home'); closeDrawer();" class="d-item btn-luxe w-full text-left px-4 py-3 rounded-2xl glass-panel font-display font-bold text-lg flex items-center justify-between" style="transition-delay:40ms;"><span data-i18n="nav_home">Home</span><span class="text-gold-500">→</span></button>
+      <button type="button" onclick="navigateTo('gallery'); closeDrawer();" class="d-item btn-luxe w-full text-left px-4 py-3 rounded-2xl glass-panel font-display font-bold text-lg flex items-center justify-between" style="transition-delay:80ms;"><span data-i18n="nav_gallery">Gallery</span><span class="text-gold-500">→</span></button>
+      <button type="button" onclick="navigateTo('about'); closeDrawer();" class="d-item btn-luxe w-full text-left px-4 py-3 rounded-2xl glass-panel font-display font-bold text-lg flex items-center justify-between" style="transition-delay:120ms;"><span data-i18n="nav_about">About</span><span class="text-gold-500">→</span></button>
+      <button type="button" onclick="navigateTo('testimonials'); closeDrawer();" class="d-item btn-luxe w-full text-left px-4 py-3 rounded-2xl glass-panel font-display font-bold text-lg flex items-center justify-between" style="transition-delay:160ms;"><span data-i18n="nav_testimonials">Testimonials</span><span class="text-gold-500">→</span></button>
+      <button type="button" onclick="navigateTo('order'); closeDrawer();" class="d-item btn-luxe w-full text-left px-4 py-3 rounded-2xl bg-gradient-to-r from-gold-600 to-gold-400 text-obsidian-950 font-display font-bold text-lg flex items-center justify-between shadow-lg" style="transition-delay:200ms;"><span data-i18n="nav_order">Order Now</span><span>✦</span></button>
+      <button type="button" onclick="navigateTo('contact'); closeDrawer();" class="d-item btn-luxe w-full text-left px-4 py-3 rounded-2xl glass-panel font-display font-bold text-lg flex items-center justify-between" style="transition-delay:240ms;"><span data-i18n="nav_contact">Contact</span><span class="text-gold-500">→</span></button>
+
+      <div class="pt-4 mt-3 border-t border-gold-500/20 space-y-2">
+        <p class="text-[10px] font-bold uppercase tracking-[0.28em] text-gold-600 dark:text-gold-300 px-1" data-i18n="drawer_collections">Collections</p>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" onclick="quickFilter('Women')" class="d-item btn-luxe py-2 rounded-xl border border-gold-500/35 text-xs font-bold" style="transition-delay:270ms;" data-i18n="cat_women">Women</button>
+          <button type="button" onclick="quickFilter('Children')" class="d-item btn-luxe py-2 rounded-xl border border-gold-500/35 text-xs font-bold" style="transition-delay:295ms;" data-i18n="cat_children">Children</button>
+          <button type="button" onclick="quickFilter('Men')" class="d-item btn-luxe py-2 rounded-xl border border-gold-500/35 text-xs font-bold" style="transition-delay:320ms;" data-i18n="cat_men">Men</button>
+        </div>
+      </div>
+
+      <div class="pt-4 mt-2 border-t border-gold-500/20 space-y-2">
+        <button type="button" onclick="toggleLang()" class="d-item btn-luxe w-full py-2.5 rounded-xl border border-gold-500/40 bg-gold-500/15 text-xs font-bold text-gold-700 dark:text-gold-200" style="transition-delay:350ms;" data-i18n="btn_switch_lang">Switch to Kiswahili</button>
+        <button type="button" onclick="toggleTheme()" class="d-item btn-luxe w-full py-2.5 rounded-xl glass-panel text-xs font-bold" style="transition-delay:380ms;" data-i18n="btn_switch_theme">Toggle Dark / Light</button>
+      </div>
+    </div>
+
+    <div class="p-4 border-t border-gold-500/25 grid grid-cols-2 gap-2">
+      <button type="button" onclick="openWhatsApp(I18N[lang].wa_hi)" class="btn-luxe btn-whatsapp py-2.5 rounded-xl text-xs font-bold">WhatsApp</button>
+      <a id="drawer-ig" href="#contact" target="_blank" rel="noopener" class="btn-luxe btn-instagram py-2.5 rounded-xl text-xs font-bold text-center">Instagram</a>
+      <a id="drawer-tiktok" href="#contact" target="_blank" rel="noopener" class="btn-luxe btn-tiktok py-2.5 rounded-xl text-xs font-bold text-center">TikTok</a>
+      <a id="drawer-x" href="#contact" target="_blank" rel="noopener" class="btn-luxe btn-x py-2.5 rounded-xl text-xs font-bold text-center">X</a>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       5. MAIN MULTI-VIEW APP
+       ===================================================================== -->
+  <main class="min-h-screen">
+
+    <!-- ================= VIEW 1: LONG, RICH, STACKED HOME ================= -->
+    <div id="view-home" class="page-view active-view">
+
+      <!-- HERO -->
+      <section class="luxe-mesh relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div class="grid lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-6 space-y-6 text-center lg:text-left reveal-left in-view">
+              <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold-500/45 bg-gold-500/15 text-gold-700 dark:text-gold-200 text-[11px] font-bold uppercase tracking-[0.22em]">
+                <span class="w-2 h-2 rounded-full bg-gold-400 animate-ping"></span>
+                <span data-i18n="hero_badge">Dar es Salaam • Luxury Fashion House</span>
+              </div>
+              <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-bold leading-[0.98] tracking-tight">
+                <span data-i18n="hero_title_1">Elegance</span><br />
+                <span class="gold-shimmer-text" data-i18n="hero_title_2">Forged in Gold.</span>
+              </h1>
+              <p class="text-base sm:text-lg opacity-85 max-w-xl mx-auto lg:mx-0 leading-relaxed" data-i18n="hero_desc">
+                Statement gowns, tailored resort wear, adorable couture for children, and sharp menswear—curated in Tanzania for unforgettable entrances.
+              </p>
+              <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+                <a href="#home-catalog" class="btn-luxe w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-gold-600 via-gold-500 to-gold-300 text-obsidian-950 font-extrabold text-sm tracking-wide shadow-[0_12px_30px_-6px_rgba(212,175,55,0.7)] text-center" data-i18n="hero_cta_shop">Shop The Collection →</a>
+                <button type="button" onclick="navigateTo('order')" class="btn-luxe w-full sm:w-auto px-8 py-4 rounded-2xl glass-panel font-bold text-sm tracking-wide" data-i18n="hero_cta_order">Place Custom Order</button>
+              </div>
+              <!-- Social Strip on Hero -->
+              <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 pt-3">
+                <button type="button" onclick="openWhatsApp(I18N[lang].wa_hi)" class="btn-luxe btn-whatsapp px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">WhatsApp</button>
+                <a id="hero-ig" href="#contact" target="_blank" rel="noopener" class="btn-luxe btn-instagram px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">Instagram</a>
+                <a id="hero-tiktok" href="#contact" target="_blank" rel="noopener" class="btn-luxe btn-tiktok px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">TikTok</a>
+                <a id="hero-x" href="#contact" target="_blank" rel="noopener" class="btn-luxe btn-x px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">X</a>
+              </div>
+            </div>
+
+            <!-- Floating Editorial Collage -->
+            <div class="lg:col-span-6 relative h-[430px] sm:h-[500px] flex items-center justify-center reveal-right in-view">
+              <div class="float-1 relative w-64 sm:w-72 h-[380px] sm:h-[430px] rounded-[2rem] overflow-hidden border-2 border-gold-400/70 shadow-[0_25px_60px_-15px_rgba(212,175,55,0.45)] z-20 cursor-pointer" onclick="navigateTo('gallery')">
+                <img src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=900&q=85" alt="Golden Silk Evening Gown" class="w-full h-full object-cover" />
+                <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-obsidian-950/95 via-obsidian-950/60 to-transparent">
+                  <span class="px-2.5 py-0.5 rounded-full bg-gold-400 text-obsidian-950 text-[10px] font-extrabold uppercase tracking-wider">Signature Piece</span>
+                  <p class="font-display text-white text-xl font-bold mt-1" data-i18n="hero_card_t">Golden Silk Evening Gown</p>
+                  <p class="text-gold-300 text-xs font-bold">TSh 145,000</p>
+                </div>
+              </div>
+              <div class="float-2 hidden sm:block absolute left-2 top-8 w-40 h-52 rounded-2xl overflow-hidden border border-gold-400/45 shadow-2xl z-10">
+                <img src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=600&q=80" alt="Kids Royal Outfit" class="w-full h-full object-cover" />
+              </div>
+              <div class="float-3 hidden sm:block absolute right-2 bottom-6 w-44 h-56 rounded-2xl overflow-hidden border border-gold-400/55 shadow-2xl z-30">
+                <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80" alt="Tailored Menswear" class="w-full h-full object-cover" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MOVING GOLD MARQUEE -->
+      <div class="bg-gold-500 text-obsidian-950 py-3 overflow-hidden border-y border-gold-300 font-display font-bold text-lg tracking-[0.22em] uppercase">
+        <div class="marquee-track flex items-center gap-10">
+          <span>✦ House of Fashion TZ</span><span>✦ Women's Couture</span><span>✦ Kids Royal Line</span><span>✦ Tailored Menswear</span><span>✦ Dar es Salaam</span><span>✦ Express Delivery</span>
+          <span>✦ House of Fashion TZ</span><span>✦ Women's Couture</span><span>✦ Kids Royal Line</span><span>✦ Tailored Menswear</span><span>✦ Dar es Salaam</span><span>✦ Express Delivery</span>
+        </div>
+      </div>
+
+      <!-- LONG SCROLL CATALOG SECTION -->
+      <section id="home-catalog" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal-up">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-[0.28em] text-gold-600 dark:text-gold-300 mb-2" data-i18n="cat_eyebrow">New Season Arrivals</p>
+              <h2 class="font-display text-4xl sm:text-5xl font-bold" data-i18n="cat_title">Signature Collection</h2>
+            </div>
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="home-filter-bar"></div>
+          </div>
+          <div id="home-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+          <div class="text-center mt-12 reveal-up">
+            <button type="button" onclick="navigateTo('gallery')" class="btn-luxe px-9 py-4 rounded-2xl bg-gradient-to-r from-gold-600 via-gold-500 to-gold-300 text-obsidian-950 font-extrabold text-sm shadow-xl" data-i18n="btn_open_gallery">Explore Full Lookbook Gallery →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOUSE PROMISE / ABOUT PREVIEW -->
+      <section class="py-20 luxe-mesh">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-14 reveal-up">
+            <p class="text-xs font-bold uppercase tracking-[0.28em] text-gold-600 dark:text-gold-300 mb-2" data-i18n="why_eyebrow">The Golden Standard</p>
+            <h2 class="font-display text-4xl sm:text-5xl font-bold mb-4" data-i18n="why_title">Crafted For Every Entrance</h2>
+            <p class="opacity-85 leading-relaxed" data-i18n="why_desc">From evening gowns that turn heads to joyful kids' looks and crisp menswear, every piece at House of Fashion TZ is chosen for drape, finish, and confidence.</p>
+          </div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="reveal-zoom glass-panel glass-panel-hover p-7 rounded-3xl">
+              <div class="w-12 h-12 rounded-2xl bg-gold-500/20 text-gold-600 dark:text-gold-300 flex items-center justify-center text-xl font-bold mb-4">✦</div>
+              <h3 class="font-display font-bold text-2xl mb-2" data-i18n="f1_t">Women-First Curation</h3>
+              <p class="text-sm opacity-80 leading-relaxed" data-i18n="f1_d">Dresses, silk sets, bridal guest wear, and everyday chic silhouettes.</p>
+            </div>
+            <div class="reveal-zoom glass-panel glass-panel-hover p-7 rounded-3xl" style="transition-delay:80ms;">
+              <div class="w-12 h-12 rounded-2xl bg-gold-500/20 text-gold-600 dark:text-gold-300 flex items-center justify-center text-xl font-bold mb-4">◈</div>
+              <h3 class="font-display font-bold text-2xl mb-2" data-i18n="f2_t">Kids & Men Lines</h3>
+              <p class="text-sm opacity-80 leading-relaxed" data-i18n="f2_d">Celebration outfits for little stars plus sharp tailored classics for gentlemen.</p>
+            </div>
+            <div class="reveal-zoom glass-panel glass-panel-hover p-7 rounded-3xl" style="transition-delay:160ms;">
+              <div class="w-12 h-12 rounded-2xl bg-gold-500/20 text-gold-600 dark:text-gold-300 flex items-center justify-center text-xl font-bold mb-4">✧</div>
+              <h3 class="font-display font-bold text-2xl mb-2" data-i18n="f3_t">Easy Swapping</h3>
+              <p class="text-sm opacity-80 leading-relaxed" data-i18n="f3_d">Cleanly coded so your logo, photos, prices, and socials update in seconds.</p>
+            </div>
+            <div class="reveal-zoom glass-panel glass-panel-hover p-7 rounded-3xl" style="transition-delay:240ms;">
+              <div class="w-12 h-12 rounded-2xl bg-gold-500/20 text-gold-600 dark:text-gold-300 flex items-center justify-center text-xl font-bold mb-4">⚡</div>
+              <h3 class="font-display font-bold text-2xl mb-2" data-i18n="f4_t">Fast TZ Delivery</h3>
+              <p class="text-sm opacity-80 leading-relaxed" data-i18n="f4_d">Same-day dispatch across Dar es Salaam and tracked parcels nationwide.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TESTIMONIALS PREVIEW -->
+      <section class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-xl mx-auto mb-12 reveal-up">
+            <p class="text-xs font-bold uppercase tracking-[0.28em] text-gold-600 dark:text-gold-300 mb-2" data-i18n="rev_eyebrow">Client Love</p>
+            <h2 class="font-display text-4xl sm:text-5xl font-bold" data-i18n="rev_title">Worn With Pride</h2>
+          </div>
+          <div class="grid md:grid-cols-3 gap-6 reveal-up">
+            <div class="glass-panel glass-panel-hover p-7 rounded-3xl">
+              <p class="text-gold-500 text-sm mb-3">★★★★★</p>
+              <p class="text-sm opacity-85 leading-relaxed mb-4" data-i18n="r1">"My gold reception gown looked like a million dollars. Delivery to Masaki was super fast and neatly packed."</p>
+              <p class="font-display font-bold text-lg">— Amina R., Masaki</p>
+            </div>
+            <div class="glass-panel glass-panel-hover p-7 rounded-3xl">
+              <p class="text-gold-500 text-sm mb-3">★★★★★</p>
+              <p class="text-sm opacity-85 leading-relaxed mb-4" data-i18n="r2">"Bought matching Sunday outfits for my kids and a blazer for my husband—everyone asked where we shopped."</p>
+              <p class="font-display font-bold text-lg">— Grace M., Mikocheni</p>
+            </div>
+            <div class="glass-panel glass-panel-hover p-7 rounded-3xl">
+              <p class="text-gold-500 text-sm mb-3">★★★★★</p>
+              <p class="text-sm opacity-85 leading-relaxed mb-4" data-i18n="r3">"Ordering on WhatsApp was effortless. True luxury feel without the stress."</p>
+              <p class="font-display font-bold text-lg">— David K., Upanga</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= VIEW 2: DEDICATED GALLERY ================= -->
+    <div id="view-gallery" class="page-view">
+      <section class="pt-32 pb-24 min-h-screen">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-[0.28em] text-gold-600 dark:text-gold-300 mb-2" data-i18n="cat_eyebrow">New Season Arrivals</p>
+              <h2 class="font-display text-4xl sm:text-5xl font-bold" data-i18n="nav_gallery">Full Fashion Gallery</h2>
+            </div>
+            <input id="gallery-search" type="text" placeholder="Search gowns, kids, suits..." class="px-4 py-2.5 rounded-xl glass-panel text-sm w-full md:w-72 focus:outline-none focus:ring-2 focus:ring-gold-500" />
+          </div>
+          <div id="gallery-filter-bar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-8"></div>
+          <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= VIEW 3: DEDICATED ABOUT ================= -->
+    <div id="view-about" class="page-view">
+      <section class="pt-32 pb-24 luxe-mesh min-h-screen">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          <div class="text-center">
+            <p class="text-xs font-bold uppercase tracking-[0.28em] text-gold-600 dark:text-gold-300 mb-2" data-i18n="why_eyebrow">The Golden Standard</p>
+            <h2 class="font-display text-5xl sm:text-6xl font-bold mb-4" data-i18n="nav_about">About House of Fashion TZ</h2>
+            <p class="opacity-85 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed" data-i18n="about_full">Born in Dar es Salaam, House of Fashion TZ celebrates bold femininity, joyful family dressing, and sharp tailoring—blending timeless elegance with effortless online ordering.</p>
+          </div>
+          <div class="grid md:grid-cols-3 gap-6">
+            <div class="glass-panel glass-panel-hover p-8 rounded-3xl text-center">
+              <p class="font-display text-5xl font-bold gold-shimmer-text">60%</p>
+              <p class="text-xs uppercase tracking-widest mt-2 font-bold" data-i18n="cat_women">Women's Couture</p>
+            </div>
+            <div class="glass-panel glass-panel-hover p-8 rounded-3xl text-center">
+              <p class="font-display text-5xl font-bold gold-shimmer-text">25%</p>
+              <p class="text-xs uppercase tracking-widest mt-2 font-bold" data-i18n="cat_children">Children's Line</p>
+            </div>
+            <div class="glass-panel glass-panel-hover p-8 rounded-3xl text-center">
+              <p class="font-display text-5xl font-bold gold-shimmer-text">15%</p>
+              <p class="text-xs uppercase tracking-widest mt-2 font-bold" data-i18n="cat_men">Menswear Classics</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= VIEW 4: DEDICATED TESTIMONIALS ================= -->
+    <div id="view-testimonials" class="page-view">
+      <section class="pt-32 pb-24 min-h-screen">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-xl mx-auto mb-14">
+            <p class="text-xs font-bold uppercase tracking-[0.28em] text-gold-600 dark:text-gold-300 mb-2" data-i18n="rev_eyebrow">Client Love</p>
+            <h2 class="font-display text-5xl font-bold" data-i18n="rev_title">Worn With Pride</h2>
+          </div>
+          <div class="grid md:grid-cols-3 gap-6">
+            <div class="glass-panel glass-panel-hover p-8 rounded-3xl"><p class="text-gold-500 mb-3">★★★★★</p><p class="text-sm opacity-85 mb-4" data-i18n="r1"></p><p class="font-display font-bold text-xl">— Amina R., Masaki</p></div>
+            <div class="glass-panel glass-panel-hover p-8 rounded-3xl"><p class="text-gold-500 mb-3">★★★★★</p><p class="text-sm opacity-85 mb-4" data-i18n="r2"></p><p class="font-display font-bold text-xl">— Grace M., Mikocheni</p></div>
+            <div class="glass-panel glass-panel-hover p-8 rounded-3xl"><p class="text-gold-500 mb-3">★★★★★</p><p class="text-sm opacity-85 mb-4" data-i18n="r3"></p><p class="font-display font-bold text-xl">— David K., Upanga</p></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= VIEW 5: DEDICATED ORDER PAGE ================= -->
+    <div id="view-order" class="page-view">
+      <section class="pt-32 pb-24 luxe-mesh min-h-screen">
+        <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+          <form id="order-form" class="glass-panel rounded-3xl p-8 sm:p-10 space-y-5 shadow-2xl">
+            <div class="text-center mb-4">
+              <p class="text-xs font-bold uppercase tracking-[0.28em] text-gold-600 dark:text-gold-300" data-i18n="ord_eyebrow">Direct Concierge</p>
+              <h2 class="font-display text-4xl sm:text-5xl font-bold mt-1" data-i18n="ord_title">Place Your Order</h2>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <input id="ord-name" required type="text" placeholder="Full Name" class="w-full px-4 py-3 rounded-xl glass-panel text-sm focus:outline-none focus:ring-2 focus:ring-gold-500" />
+              <input id="ord-phone" required type="tel" placeholder="Phone / WhatsApp" class="w-full px-4 py-3 rounded-xl glass-panel text-sm focus:outline-none focus:ring-2 focus:ring-gold-500" />
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <select id="ord-cat" class="w-full px-4 py-3 rounded-xl glass-panel text-sm focus:outline-none focus:ring-2 focus:ring-gold-500">
+                <option value="Women">Women's Fashion</option>
+                <option value="Children">Children's Outfit</option>
+                <option value="Men">Men's Fashion</option>
+                <option value="Family Set">Matching Family Set</option>
+              </select>
+              <input id="ord-size" type="text" placeholder="Size (e.g. M, L, Age 6)" class="w-full px-4 py-3 rounded-xl glass-panel text-sm focus:outline-none focus:ring-2 focus:ring-gold-500" />
+            </div>
+            <textarea id="ord-note" rows="3" placeholder="Item name, preferred color, delivery area in Tanzania..." class="w-full px-4 py-3 rounded-xl glass-panel text-sm focus:outline-none focus:ring-2 focus:ring-gold-500"></textarea>
+            <button type="submit" class="btn-luxe btn-whatsapp w-full py-4 rounded-2xl font-extrabold text-sm" data-i18n="ord_send">Send Order Directly to WhatsApp</button>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= VIEW 6: DEDICATED CONTACT PAGE ================= -->
+    <div id="view-contact" class="page-view">
+      <section class="pt-32 pb-24 min-h-screen">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="glass-panel rounded-3xl p-8 sm:p-12 text-center space-y-6">
+            <p class="text-xs font-bold uppercase tracking-[0.28em] text-gold-600 dark:text-gold-300" data-i18n="con_eyebrow">Reach The Boutique</p>
+            <h2 class="font-display text-4xl sm:text-5xl font-bold" data-i18n="con_title">Connect With House of Fashion TZ</h2>
+            <p class="opacity-85 max-w-xl mx-auto" data-i18n="con_desc">Dar es Salaam, Tanzania • Open Mon–Sun, 09:00 – 20:00. Tap any channel below to chat, shop, or follow our latest drops.</p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3">
+              <button type="button" onclick="openWhatsApp(I18N[lang].wa_hi)" class="btn-luxe btn-whatsapp py-4 rounded-2xl font-bold text-sm">WhatsApp</button>
+              <a id="con-ig" href="#contact" target="_blank" rel="noopener" class="btn-luxe btn-instagram py-4 rounded-2xl font-bold text-sm">Instagram</a>
+              <a id="con-tiktok" href="#contact" target="_blank" rel="noopener" class="btn-luxe btn-tiktok py-4 rounded-2xl font-bold text-sm">TikTok</a>
+              <a id="con-x" href="#contact" target="_blank" rel="noopener" class="btn-luxe btn-x py-4 rounded-2xl font-bold text-sm">X</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-obsidian-950 text-ivory-100 border-t border-gold-500/30 pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-12 gap-8 pb-10 border-b border-white/10">
+        <div class="md:col-span-5">
+          <p class="font-display text-2xl font-bold tracking-[0.16em] gold-shimmer-text">HOUSE OF FASHION TZ</p>
+          <p class="text-sm opacity-75 mt-3 max-w-sm leading-relaxed" data-i18n="footer_desc">Luxury ready-to-wear and couture pieces for women, children, and men in Dar es Salaam, Tanzania.</p>
+        </div>
+        <div class="md:col-span-3 space-y-2 text-sm">
+          <p class="text-xs font-bold uppercase tracking-widest text-gold-300 mb-3" data-i18n="footer_links">Navigation</p>
+          <button type="button" onclick="navigateTo('home')" class="block hover:text-gold-300" data-i18n="nav_home">Home</button>
+          <button type="button" onclick="navigateTo('gallery')" class="block hover:text-gold-300" data-i18n="nav_gallery">Gallery</button>
+          <button type="button" onclick="navigateTo('order')" class="block hover:text-gold-300" data-i18n="nav_order">Order</button>
+          <button type="button" onclick="navigateTo('contact')" class="block hover:text-gold-300" data-i18n="nav_contact">Contact</button>
+        </div>
+        <div class="md:col-span-4 space-y-3">
+          <p class="text-xs font-bold uppercase tracking-widest text-gold-300" data-i18n="footer_follow">Follow Us</p>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" onclick="openWhatsApp(I18N[lang].wa_hi)" class="btn-luxe btn-whatsapp py-2.5 rounded-xl text-xs font-bold">WhatsApp</button>
+            <a id="ft-ig" href="#contact" target="_blank" rel="noopener" class="btn-luxe btn-instagram py-2.5 rounded-xl text-xs font-bold text-center">Instagram</a>
+            <a id="ft-tiktok" href="#contact" target="_blank" rel="noopener" class="btn-luxe btn-tiktok py-2.5 rounded-xl text-xs font-bold text-center">TikTok</a>
+            <a id="ft-x" href="#contact" target="_blank" rel="noopener" class="btn-luxe btn-x py-2.5 rounded-xl text-xs font-bold text-center">X</a>
+          </div>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs opacity-70">
+        <p>© <span id="year"></span> <strong>HOUSE OF FASHION TZ</strong>. <span data-i18n="rights">All rights reserved.</span></p>
+        <p>Signature Gold Edition • EN / SW</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SLIDE-OUT SHOPPING BAG -->
+  <div id="bag-overlay" class="fixed inset-0 z-[110] hidden bg-black/70 backdrop-blur-sm"></div>
+  <aside id="bag-drawer" class="fixed top-0 right-0 bottom-0 z-[120] w-full max-w-md bg-ivory-50 dark:bg-obsidian-950 border-l border-gold-500/35 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-gold-500/20 flex items-center justify-between">
+      <h3 class="font-display font-bold text-2xl gold-shimmer-text" data-i18n="bag_title">Your Golden Bag</h3>
+      <button id="bag-close-btn" type="button" class="btn-luxe w-9 h-9 rounded-xl border border-gold-500/35 font-bold">✕</button>
+    </div>
+    <div id="bag-items" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+    <div class="p-5 border-t border-gold-500/25 space-y-3">
+      <div class="flex justify-between items-center">
+        <span class="text-sm font-semibold opacity-75" data-i18n="subtotal">Subtotal</span>
+        <span id="bag-subtotal" class="font-display font-bold text-2xl text-gold-600 dark:text-gold-300">TSh 0</span>
+      </div>
+      <button id="bag-wa-btn" type="button" class="btn-luxe btn-whatsapp w-full py-3.5 rounded-2xl font-extrabold text-sm" data-i18n="bag_checkout">Checkout via WhatsApp</button>
+    </div>
+  </aside>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[160] px-5 py-3 rounded-2xl bg-gradient-to-r from-gold-600 to-gold-400 text-obsidian-950 font-extrabold text-xs tracking-wide shadow-2xl opacity-0 pointer-events-none transition-all duration-300 translate-y-4"></div>
+
+  <!-- =====================================================================
+       EASY-TO-EDIT CONFIG & PRODUCT CATALOG (SWAP IMAGES & LOGO HERE)
+       ===================================================================== -->
+  <script>
+    const BRAND_CONFIG = {
+      name: "HOUSE OF FASHION",
+      logoImageUrl: "", // <-- Put your own logo image URL here later (e.g. "assets/logo.png")
+      whatsappNumber: "255700000000", // Replace with real 255XXXXXXXXX number
+      currency: "TSh",
+      socials: {
+        instagram: "https://instagram.com/houseoffashiontz",
+        tiktok: "https://tiktok.com/@houseoffashiontz",
+        x: "https://x.com/houseoffashiontz"
+      }
+    };
+
+    const PRODUCTS = [
+      // WOMEN (Majority)
+      { id: 1, category: "Women", price: 145000, size: "S / M / L", name: { en: "Golden Silk Evening Gown", sw: "Gauni la Hariri la Dhahabu" }, image: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=800&q=85" },
+      { id: 2, category: "Women", price: 92000,  size: "M / L",     name: { en: "Champagne Satin Cocktail Dress", sw: "Gauni la Satin la Sherehe" }, image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=85" },
+      { id: 3, category: "Women", price: 110000, size: "S / M",     name: { en: "Royal Pleated Maxi Dress", sw: "Gauni Refu la Kifahari" }, image: "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=800&q=85" },
+      { id: 4, category: "Women", price: 78000,  size: "S / M / L", name: { en: "Ivory Luxe Blazer Set", sw: "Suti ya Kike ya Ivory" }, image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=85" },
+      { id: 5, category: "Women", price: 85000,  size: "M / L",     name: { en: "Velvet Wrap Gala Dress", sw: "Gauni la Velvet la Jioni" }, image: "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=800&q=85" },
+      { id: 6, category: "Women", price: 64000,  size: "One Size",  name: { en: "Editorial Cape Trench", sw: "Koti la Kisasa la Kike" }, image: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=85" },
+      // CHILDREN
+      { id: 7, category: "Children", price: 48000, size: "Age 4–10", name: { en: "Little Prince Celebration Set", sw: "Suti ya Watoto ya Sherehe" }, image: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=800&q=85" },
+      { id: 8, category: "Children", price: 42000, size: "Age 3–9",  name: { en: "Golden Tulle Princess Dress", sw: "Gauni la Mtoto la Dhahabu" }, image: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=800&q=85" },
+      // MEN
+      { id: 9, category: "Men", price: 135000, size: "M / L / XL", name: { en: "Midnight Gold-Button Suit", sw: "Suti ya Kiume ya Vifungo vya Dhahabu" }, image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=85" },
+      { id: 10, category: "Men", price: 95000, size: "M / L",      name: { en: "Tailored Charcoal Blazer", sw: "Koti la Kiume la Kijivu" }, image: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=800&q=85" }
+    ];
+
+    const I18N = {
+      en: {
+        nav_home: "Home", nav_gallery: "Gallery", nav_about: "About", nav_testimonials: "Testimonials", nav_order: "Order", nav_contact: "Contact",
+        drawer_tag: "Tanzania Boutique Menu", drawer_collections: "Collections", cat_all: "All", cat_women: "Women", cat_children: "Children", cat_men: "Men",
+        btn_switch_lang: "Switch to Kiswahili", btn_switch_theme: "Toggle Dark / Light",
+        hero_badge: "Dar es Salaam • Luxury Fashion House", hero_title_1: "Elegance", hero_title_2: "Forged in Gold.",
+        hero_desc: "Statement gowns, tailored resort wear, adorable couture for children, and sharp menswear—curated in Tanzania for unforgettable entrances.",
+        hero_cta_shop: "Shop The Collection →", hero_cta_order: "Place Custom Order", hero_card_t: "Golden Silk Evening Gown",
+        cat_eyebrow: "New Season Arrivals", cat_title: "Signature Collection", btn_open_gallery: "Explore Full Lookbook Gallery →",
+        why_eyebrow: "The Golden Standard", why_title: "Crafted For Every Entrance", why_desc: "From evening gowns that turn heads to joyful kids' looks and sharp menswear, every piece at House of Fashion TZ is chosen for drape, finish, and confidence.",
+        f1_t: "Women-First Curation", f1_d: "Dresses, silk sets, bridal guest wear, and everyday chic silhouettes.",
+        f2_t: "Kids & Men Lines", f2_d: "Celebration outfits for little stars plus sharp tailored classics for gentlemen.",
+        f3_t: "Easy Swapping", f3_d: "Cleanly coded so your logo, photos, prices, and socials update in seconds.",
+        f4_t: "Fast TZ Delivery", f4_d: "Same-day dispatch across Dar es Salaam and tracked parcels nationwide.",
+        about_full: "Born in Dar es Salaam, House of Fashion TZ celebrates bold femininity, joyful family dressing, and sharp tailoring—blending timeless elegance with effortless online ordering.",
+        rev_eyebrow: "Client Love", rev_title: "Worn With Pride",
+        r1: "\"My gold reception gown looked like a million dollars. Delivery to Masaki was super fast and neatly packed.\"",
+        r2: "\"Bought matching Sunday outfits for my kids and a blazer for my husband—everyone asked where we shopped.\"",
+        r3: "\"Ordering on WhatsApp was effortless. True luxury feel without the stress.\"",
+        ord_eyebrow: "Direct Concierge", ord_title: "Place Your Order", ord_send: "Send Order Directly to WhatsApp",
+        con_eyebrow: "Reach The Boutique", con_title: "Connect With House of Fashion TZ", con_desc: "Dar es Salaam, Tanzania • Open Mon–Sun, 09:00 – 20:00. Tap any channel below to chat, shop, or follow our latest drops.",
+        footer_desc: "Luxury ready-to-wear and couture pieces for women, children, and men in Dar es Salaam, Tanzania.", footer_links: "Navigation", footer_follow: "Follow Us", rights: "All rights reserved.",
+        bag_title: "Your Golden Bag", subtotal: "Subtotal", bag_checkout: "Checkout via WhatsApp", bag_empty: "Your bag is empty.", btn_add: "+ Add to Bag",
+        wa_hi: "Hello House of Fashion TZ! I'd love to see your latest collection."
+      },
+      sw: {
+        nav_home: "Nyumbani", nav_gallery: "Duka", nav_about: "Kuhusu Sisi", nav_testimonials: "Maoni", nav_order: "Agiza", nav_contact: "Mawasiliano",
+        drawer_tag: "Menyu ya Duka Tanzania", drawer_collections: "Makusanyo", cat_all: "Zote", cat_women: "Wanawake", cat_children: "Watoto", cat_men: "Wanaume",
+        btn_switch_lang: "Badili kwenda English", btn_switch_theme: "Badili Giza / Mwanga",
+        hero_badge: "Dar es Salaam • Duka la Mitindo la Kifahari", hero_title_1: "Urembo", hero_title_2: "uliovikwa Dhahabu.",
+        hero_desc: "Magauni ya kifahari, mitindo ya watoto inayovutia, na suti nadhifu za wanaume—Dar es Salaam kwa mwonekano wa kipekee.",
+        hero_cta_shop: "Tazama Makusanyo →", hero_cta_order: "Weka Oda Maalum", hero_card_t: "Gauni la Hariri la Dhahabu",
+        cat_eyebrow: "Mzigo Mpya", cat_title: "Makusanyo ya Kipekee", btn_open_gallery: "Fungua Duka Lote →",
+        why_eyebrow: "Kiwango cha Dhahabu", why_title: "Imeundwa Kwa Kila Mtoko", why_desc: "Kuanzia magauni ya jioni hadi nguo za watoto na suti za wanaume, kila vazi limechaguliwa kwa ubora na mvuto.",
+        f1_t: "Kipaumbele Kwa Wanawake", f1_d: "Magauni, seti za hariri na mavazi ya harusi au mitoko ya kipekee.",
+        f2_t: "Watoto & Wanaume", f2_d: "Mavazi ya sherehe kwa watoto na suti za heshima kwa wanaume.",
+        f3_t: "Rahisi Kubadili", f3_d: "Imepangwa vizuri ili uweze kubadili nembo, picha na bei kwa urahisi.",
+        f4_t: "Delivery ya Haraka TZ", f4_d: "Usafirishaji wa siku hiyohiyo Dar es Salaam na mikoani kote.",
+        about_full: "House of Fashion TZ iliyoanzia Dar es Salaam inaadhimisha urembo, mitindo ya familia na ushonaji bora kwa njia rahisi mtandaoni.",
+        rev_eyebrow: "Maoni ya Wateja", rev_title: "Wateja Wetu Wanapendeza",
+        r1: "\"Gauni langu la dhahabu lilipendeza sana. Delivery ya Masaki ilikuwa ya haraka na safi.\"",
+        r2: "\"Nilinunua nguo za watoto na koti la mume wangu—kila mtu aliuliza tulinunua wapi.\"",
+        r3: "\"Kuagiza kupitia WhatsApp ni rahisi sana. Huduma ya kifahari bila usumbufu.\"",
+        ord_eyebrow: "Huduma ya Moja kwa Moja", ord_title: "Weka Oda Yako", ord_send: "Tuma Oda WhatsApp",
+        con_eyebrow: "Wasiliana Nasi", con_title: "Ungana na House of Fashion TZ", con_desc: "Dar es Salaam, Tanzania • Jumatatu–Jumapili, 09:00 – 20:00.",
+        footer_desc: "Mavazi ya kifahari kwa wanawake, watoto na wanaume Dar es Salaam, Tanzania.", footer_links: "Viungo", footer_follow: "Tufuate", rights: "Haki zote zimehifadhiwa.",
+        bag_title: "Kikapu Chako", subtotal: "Jumla", bag_checkout: "Kamilisha Oda WhatsApp", bag_empty: "Kikapu chako ni kitupu.", btn_add: "+ Weka Kikapuni",
+        wa_hi: "Habari House of Fashion TZ! Ningependa kuona makusanyo yenu mapya."
+      }
+    };
+
+    let lang = "en", currentView = "home", activeCat = "All", searchText = "", bag = [];
+
+    // Addictive global click ripple burst
+    document.addEventListener("pointerdown", (e) => {
+      const btn = e.target.closest(".btn-luxe, button, a");
+      if (!btn) return;
+      const dot = document.createElement("span");
+      dot.className = "ripple-dot";
+      const size = Math.max(btn.offsetWidth || 80, btn.offsetHeight || 80) * 1.4;
+      dot.style.width = dot.style.height = `${size}px`;
+      dot.style.left = `${e.clientX}px`;
+      dot.style.top = `${e.clientY}px`;
+      document.body.appendChild(dot);
+      setTimeout(() => dot.remove(), 680);
+    });
+
+    // Scroll Progress
+    window.addEventListener("scroll", () => {
+      const d = document.documentElement;
+      document.getElementById("scroll-bar").style.width = `${(d.scrollTop / (d.scrollHeight - d.clientHeight || 1)) * 100}%`;
+    });
+
+    // Init & Preloader
+    window.addEventListener("load", () => {
+      document.getElementById("year").textContent = new Date().getFullYear();
+      if (BRAND_CONFIG.logoImageUrl) {
+        document.getElementById("brand-logo-slot").innerHTML = `<img src="${BRAND_CONFIG.logoImageUrl}" alt="Logo" class="w-full h-full object-cover rounded-[10px]"/>`;
+      }
+      ["drawer-ig","hero-ig","con-ig","ft-ig"].forEach(id => { const el=document.getElementById(id); if(el) el.href=BRAND_CONFIG.socials.instagram; });
+      ["drawer-tiktok","hero-tiktok","con-tiktok","ft-tiktok"].forEach(id => { const el=document.getElementById(id); if(el) el.href=BRAND_CONFIG.socials.tiktok; });
+      ["drawer-x","hero-x","con-x","ft-x"].forEach(id => { const el=document.getElementById(id); if(el) el.href=BRAND_CONFIG.socials.x; });
+
+      const bar = document.getElementById("loader-bar"), pct = document.getElementById("loader-pct"), pre = document.getElementById("preloader");
+      let n = 0;
+      const t = setInterval(() => {
+        n += Math.floor(Math.random() * 14) + 12;
+        if (n >= 100) {
+          n = 100; clearInterval(t);
+          bar.style.width = "100%"; pct.textContent = "100%";
+          setTimeout(() => { pre.classList.add("open"); setTimeout(() => pre.classList.add("done"), 850); }, 250);
+        } else { bar.style.width = n + "%"; pct.textContent = n + "%"; }
+      }, 95);
+
+      applyLang(); initReveal();
+    });
+
+    function initReveal() {
+      const obs = new IntersectionObserver((ents) => {
+        ents.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in-view"); obs.unobserve(e.target); } });
+      }, { threshold: 0.12 });
+      document.querySelectorAll(".reveal-up,.reveal-left,.reveal-right,.reveal-zoom").forEach(el => obs.observe(el));
+    }
+
+    function navigateTo(view) {
+      if (view === currentView) { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+      const pt = document.getElementById("page-transition");
+      document.getElementById("pt-title").textContent = I18N[lang]["nav_" + view] || view;
+      pt.classList.remove("exit"); pt.classList.add("active");
+      setTimeout(() => {
+        document.querySelectorAll(".page-view").forEach(v => v.classList.remove("active-view"));
+        document.getElementById("view-" + view)?.classList.add("active-view");
+        currentView = view;
+        window.scrollTo({ top: 0, behavior: "instant" });
+        pt.classList.remove("active"); pt.classList.add("exit");
+        setTimeout(() => pt.classList.remove("exit"), 480);
+        setTimeout(initReveal, 140);
+      }, 420);
+    }
+
+    // Drawer
+    const drawer = document.getElementById("drawer-menu"), dOv = document.getElementById("drawer-overlay");
+    function openDrawer() { dOv.classList.remove("hidden"); drawer.classList.remove("translate-x-full"); drawer.classList.add("open"); }
+    function closeDrawer() { drawer.classList.remove("open"); drawer.classList.add("translate-x-full"); dOv.classList.add("hidden"); }
+    document.getElementById("hamburger-btn").addEventListener("click", openDrawer);
+    document.getElementById("drawer-close-btn").addEventListener("click", closeDrawer);
+    dOv.addEventListener("click", closeDrawer);
+
+    // EN / SW & Theme
+    function applyLang() {
+      document.documentElement.lang = lang;
+      document.getElementById("lang-btn").textContent = lang.toUpperCase();
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.getAttribute("data-i18n");
+        if (I18N[lang][k]) el.textContent = I18N[lang][k];
+      });
+      renderFilters(); renderProducts(); renderBag();
+    }
+    function toggleLang() { lang = lang === "en" ? "sw" : "en"; applyLang(); toast(lang === "sw" ? "Lugha: Kiswahili" : "Language: English"); }
+    function toggleTheme() { document.documentElement.classList.toggle("dark"); }
+    document.getElementById("lang-btn").addEventListener("click", toggleLang);
+    document.getElementById("theme-btn").addEventListener("click", toggleTheme);
+
+    // Filters & Products
+    function renderFilters() {
+      const cats = [
+        { k: "All", l: I18N[lang].cat_all },
+        { k: "Women", l: I18N[lang].cat_women },
+        { k: "Children", l: I18N[lang].cat_children },
+        { k: "Men", l: I18N[lang].cat_men }
+      ];
+      const html = cats.map(c => `<button type="button" onclick="setCat('${c.k}')" class="btn-luxe shrink-0 px-4 py-2 rounded-full text-xs font-extrabold border ${activeCat === c.k ? 'bg-gold-500 text-obsidian-950 border-gold-400 shadow-lg' : 'glass-panel'}">${c.l}</button>`).join("");
+      ["home-filter-bar", "gallery-filter-bar"].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = html; });
+    }
+    function setCat(c) { activeCat = c; renderFilters(); renderProducts(); }
+    function quickFilter(c) { activeCat = c; renderFilters(); renderProducts(); closeDrawer(); navigateTo("gallery"); }
+
+    function renderProducts() {
+      const q = searchText.trim().toLowerCase();
+      const list = PRODUCTS.filter(p => (activeCat === "All" || p.category === activeCat) && (!q || p.name[lang].toLowerCase().includes(q) || p.category.toLowerCase().includes(q)));
+      const html = list.map(p => `
+        <article class="product-card glass-panel rounded-3xl overflow-hidden flex flex-col">
+          <div class="relative aspect-[4/5] overflow-hidden bg-obsidian-950">
+            <img src="${p.image}" alt="${p.name[lang]}" loading="lazy" class="w-full h-full object-cover"/>
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-obsidian-950/90 text-gold-300 border border-gold-400/40 text-[10px] font-bold uppercase tracking-wider">${p.category}</span>
+            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-gold-400 text-obsidian-950 text-[10px] font-extrabold">${p.size}</span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+            <div>
+              <h3 class="font-display font-bold text-xl leading-tight">${p.name[lang]}</h3>
+              <p class="font-bold text-gold-600 dark:text-gold-300 mt-1">${BRAND_CONFIG.currency} ${p.price.toLocaleString()}</p>
+            </div>
+            <div class="grid grid-cols-5 gap-2">
+              <button type="button" onclick="addBag(${p.id})" class="btn-luxe col-span-4 py-2.5 rounded-xl bg-gradient-to-r from-gold-600 to-gold-400 text-obsidian-950 font-extrabold text-xs">${I18N[lang].btn_add}</button>
+              <button type="button" onclick="openWhatsApp('Hello House of Fashion TZ! ${p.name.en} (${BRAND_CONFIG.currency} ${p.price.toLocaleString()})')" class="btn-luxe btn-whatsapp col-span-1 rounded-xl flex items-center justify-center font-bold text-xs">WA</button>
+            </div>
+          </div>
+        </article>`).join("");
+      ["home-grid", "gallery-grid"].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = html; });
+    }
+    const gSearch = document.getElementById("gallery-search");
+    if (gSearch) gSearch.addEventListener("input", e => { searchText = e.target.value; renderProducts(); });
+
+    // Bag
+    function addBag(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      const ex = bag.find(x => x.id === id);
+      if (ex) ex.qty++; else bag.push({ ...p, qty: 1 });
+      renderBag(); toast(`✦ ${p.name[lang]}`);
+    }
+    function qtyChange(id, d) {
+      const it = bag.find(x => x.id === id); if (!it) return;
+      it.qty += d; if (it.qty <= 0) bag = bag.filter(x => x.id !== id);
+      renderBag();
+    }
+    function renderBag() {
+      document.getElementById("bag-count").textContent = bag.reduce((s, x) => s + x.qty, 0);
+      document.getElementById("bag-subtotal").textContent = `${BRAND_CONFIG.currency} ${bag.reduce((s, x) => s + x.price * x.qty, 0).toLocaleString()}`;
+      const el = document.getElementById("bag-items");
+      if (!bag.length) { el.innerHTML = `<p class="text-center py-12 opacity-70 text-sm">${I18N[lang].bag_empty}</p>`; return; }
+      el.innerHTML = bag.map(i => `
+        <div class="glass-panel rounded-2xl p-3 flex gap-3 items-center">
+          <img src="${i.image}" class="w-14 h-16 object-cover rounded-xl"/>
+          <div class="flex-1 min-w-0">
+            <p class="font-display font-bold text-base truncate">${i.name[lang]}</p>
+            <p class="text-xs text-gold-600 dark:text-gold-300 font-bold">${BRAND_CONFIG.currency} ${i.price.toLocaleString()}</p>
+            <div class="flex items-center gap-2 mt-1">
+              <button type="button" onclick="qtyChange(${i.id},-1)" class="w-6 h-6 rounded-lg border border-gold-500/40 text-xs font-bold">−</button>
+              <span class="text-xs font-bold">${i.qty}</span>
+              <button type="button" onclick="qtyChange(${i.id},1)" class="w-6 h-6 rounded-lg bg-gold-500 text-obsidian-950 text-xs font-bold">+</button>
+            </div>
+          </div>
+        </div>`).join("");
+    }
+    const bagD = document.getElementById("bag-drawer"), bagO = document.getElementById("bag-overlay");
+    document.getElementById("bag-open-btn").addEventListener("click", () => { bagO.classList.remove("hidden"); bagD.classList.remove("translate-x-full"); });
+    document.getElementById("bag-close-btn").addEventListener("click", () => { bagO.classList.add("hidden"); bagD.classList.add("translate-x-full"); });
+    bagO.addEventListener("click", () => { bagO.classList.add("hidden"); bagD.classList.add("translate-x-full"); });
+    document.getElementById("bag-wa-btn").addEventListener("click", () => {
+      if (!bag.length) return toast(I18N[lang].bag_empty);
+      const lines = bag.map(i => `• ${i.name[lang]} x${i.qty} = ${BRAND_CONFIG.currency} ${(i.price*i.qty).toLocaleString()}`).join("\n");
+      openWhatsApp(`Hello ${BRAND_CONFIG.name}!\n\n${lines}`);
+    });
+
+    // Order Form -> WhatsApp
+    document.getElementById("order-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const msg = `New Order — House of Fashion TZ\nName: ${document.getElementById("ord-name").value}\nPhone: ${document.getElementById("ord-phone").value}\nCategory: ${document.getElementById("ord-cat").value}\nSize: ${document.getElementById("ord-size").value}\nNote: ${document.getElementById("ord-note").value}`;
+      openWhatsApp(msg);
+    });
+
+    function openWhatsApp(msg) {
+      window.open(`https://wa.me/${BRAND_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    }
+    function toast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg; t.classList.remove("opacity-0", "translate-y-4"); t.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(window.__t); window.__t = setTimeout(() => { t.classList.add("opacity-0", "translate-y-4"); t.classList.remove("opacity-100", "translate-y-0"); }, 2200);
+    }
+  </script>
+</body>
+</html>
